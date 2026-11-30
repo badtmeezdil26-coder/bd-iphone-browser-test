@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BD API Routing Test</title>
+  <title>BD Database Test</title>
   <style>
     body {
       background: #111;
@@ -15,23 +15,22 @@
 </head>
 <body>
   <h2>Badtameez Dil</h2>
-  <h3>API Routing Test</h3>
-  <p id="status">Testing API routing...</p>
+  <h3>TEST DATABASE CONNECTION</h3>
+  <p id="status">Connecting to test database...</p>
 
   <script>
     fetch("https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec", {
       method: "POST",
-      headers: {
-        "Content-Type": "text/plain"
-      },
-      body: JSON.stringify({
-        action: "apiPing"
-      })
+      headers: {"Content-Type": "text/plain"},
+      body: JSON.stringify({action: "apiTestDatabase"})
     })
     .then(response => response.json())
     .then(data => {
       document.getElementById("status").textContent =
-        data.success ? "SUCCESS: " + data.message : "API ERROR: " + data.message;
+        data.success
+          ? "CONNECTED: " + data.spreadsheetName +
+            " | TABS: " + data.sheetNames.join(", ")
+          : "ERROR: " + data.message;
     })
     .catch(error => {
       document.getElementById("status").textContent =
