@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BD API Test</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 25px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Badtameez Dil</h2>
+  <h3>Backend Connection Test</h3>
+  <p id="status">Testing connection...</p>
+
+  <script>
+    fetch("https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec", {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        test: "Badtameez Dil"
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("status").textContent =
+        "SUCCESS: " + data.message;
+    })
+    .catch(error => {
+      document.getElementById("status").textContent =
+        "CONNECTION ERROR: " + error.message;
+    });
+  </script>
+</body>
+</html>
