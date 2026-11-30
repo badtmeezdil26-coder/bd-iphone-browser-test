@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Badtameez Dil - Static Browser Test</title>
+  <style>
+    body { margin:0; min-height:100vh; background:#111; color:#f5f5f5; font:16px Arial,sans-serif; display:flex; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
+    main { max-width:600px; width:100%; border:1px solid #444; border-radius:16px; padding:24px; background:#1b1b1b; }
+    h1 { font-size:24px; }
+    p { line-height:1.5; }
+    .result { padding:12px; background:#262626; border-radius:8px; margin:12px 0; }
+    button { padding:12px 18px; border-radius:8px; border:0; font-size:16px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Badtameez Dil · Static Browser Test</h1>
+    <p>If this page is visible, the browser rendered a simple page hosted outside Google Apps Script.</p>
+    <div class="result" id="js">JavaScript test: checking…</div>
+    <div class="result" id="storage">Storage test: checking…</div>
+    <div class="result" id="ua">Browser details: checking…</div>
+    <button onclick="location.reload()">Reload test</button>
+  </main>
+  <script>
+    document.getElementById('js').textContent = 'JavaScript test: working';
+    try {
+      sessionStorage.setItem('bd_static_test','ok');
+      document.getElementById('storage').textContent = 'Session storage test: working';
+    } catch(e) {
+      document.getElementById('storage').textContent = 'Session storage test: blocked (' + e.message + ')';
+    }
+    document.getElementById('ua').textContent = 'Browser details: ' + navigator.userAgent;
+  </script>
+</body>
+</html>
