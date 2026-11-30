@@ -22,15 +22,12 @@
     fetch("https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec", {
       method: "POST",
       headers: {"Content-Type": "text/plain"},
-      body: JSON.stringify({action: "apiTestDatabase"})
+      body: JSON.stringify({action: "apiPing"})
     })
     .then(response => response.json())
     .then(data => {
       document.getElementById("status").textContent =
-        data.success
-          ? "CONNECTED: " + data.spreadsheetName +
-            " | TABS: " + data.sheetNames.join(", ")
-          : "ERROR: " + data.message;
+  "API PING RESPONSE: " + JSON.stringify(data);
     })
     .catch(error => {
       document.getElementById("status").textContent =
