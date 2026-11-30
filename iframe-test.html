@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BD iPhone iframe test</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    .status {
+      padding: 10px;
+      text-align: center;
+    }
+    iframe {
+      display: block;
+      width: 100%;
+      height: calc(100% - 45px);
+      border: 0;
+      background: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="status">Testing Apps Script inside GitHub Pages...</div>
+
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec"
+    allow="clipboard-read; clipboard-write">
+  </iframe>
+</body>
+</html>
