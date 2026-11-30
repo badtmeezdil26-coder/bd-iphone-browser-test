@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html>
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BD API Test</title>
+  <title>BD API Routing Test</title>
   <style>
     body {
       background: #111;
@@ -16,8 +15,8 @@
 </head>
 <body>
   <h2>Badtameez Dil</h2>
-  <h3>Backend Connection Test</h3>
-  <p id="status">Testing connection...</p>
+  <h3>API Routing Test</h3>
+  <p id="status">Testing API routing...</p>
 
   <script>
     fetch("https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec", {
@@ -26,13 +25,13 @@
         "Content-Type": "text/plain"
       },
       body: JSON.stringify({
-        test: "Badtameez Dil"
+        action: "apiPing"
       })
     })
     .then(response => response.json())
     .then(data => {
       document.getElementById("status").textContent =
-        "SUCCESS: " + data.message;
+        data.success ? "SUCCESS: " + data.message : "API ERROR: " + data.message;
     })
     .catch(error => {
       document.getElementById("status").textContent =
