@@ -174,8 +174,35 @@ body { background-attachment: scroll !important; }
   *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 }
 
-/* TEST ONLY: admin UI stays disabled until the authenticated API migration is reviewed. */
-.admin-entry,.admin-wrap{display:none!important;}
+/* TEST FIX: keep the Admin Login entry visible above the page content. */
+.admin-entry{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:99999!important;
+  width:100%!important;
+  min-height:52px!important;
+  margin:24px auto 18px!important;
+  padding:8px 0!important;
+  background:rgba(45,18,27,.72)!important;
+}
+.admin-entry button{
+  display:inline-flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  position:relative!important;
+  z-index:100000!important;
+  min-height:42px!important;
+  padding:10px 24px!important;
+  color:#fff5e8!important;
+  background:#9d3046!important;
+  border:1px solid #d98b9b!important;
+  border-radius:30px!important;
+  cursor:pointer!important;
+}
 </style>
 <script async="" defer="" src="https://www.google.com/recaptcha/api.js"></script>
 </head>
@@ -197,8 +224,7 @@ body { background-attachment: scroll !important; }
 <input autocomplete="off" id="website" name="website" tabindex="-1" type="text"/>
 </div>
 <div class="captcha-wrap">
-<div id="captchaFallback" role="status" aria-live="polite" style="display:none;color:#ffb9c4;text-align:center;font-size:12px;margin:8px 0">CAPTCHA is taking longer to load. If it does not appear, please reload the page or open the link in Safari.</div>
- <div class="g-recaptcha" data-sitekey="6LfUrjouAAAAAAZv3aeG_bZiNLAPQtfVisJy69dC"></div>
+<div id="captchaFallback" role="status" aria-live="polite" style="display:none;color:#ffb9c4;text-align:center;font-size:12px;margin:8px 0">CAPTCHA is taking longer to load. If it does not appear, please reload the page or open the link in Safari.</div>\n <div class="g-recaptcha" data-sitekey="6LebTS8uAAAAANjea9w5t-h9_8SmWkJORYHJhYsp"></div>
 </div>
 <div class="policy-consent">
 <input id="policyAccepted" name="policyAccepted" required="" type="checkbox"/>
@@ -234,6 +260,19 @@ body { background-attachment: scroll !important; }
 </div>
 </div>
 <script>
+const BD_REGISTRATION_API_URL = 'https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77jiMkhiD-ENfFBCUrO3z/exec';
+async function bdRegistrationApiCall(name,...args){
+  const response=await fetch(BD_REGISTRATION_API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:name,args:args})
+  });
+  let payload;
+  try{payload=await response.json();}catch(e){throw new Error('The server returned an unreadable response. Please retry.');}
+  if(!payload||payload.success!==true)throw new Error(payload&&payload.message?payload.message:'Request failed.');
+  return payload.data;
+}
+
 const entries=document.getElementById('entries'), modal=document.getElementById('groupModal'), guestFields=document.getElementById('guestFields');let groupComplete=false;const purchaserGender=document.getElementById('purchaserGender'),purchaserGenderOther=document.getElementById('purchaserGenderOther');purchaserGender.addEventListener('change',()=>{purchaserGenderOther.classList.toggle('hidden',purchaserGender.value!=='Other');purchaserGenderOther.required=purchaserGender.value==='Other';if(!purchaserGenderOther.required)purchaserGenderOther.value='';});
 const policyModal=document.getElementById('policyModal'), policyCheckbox=document.getElementById('policyAccepted');
 let policyReturnFocus=null;
@@ -279,7 +318,22 @@ document.getElementById('cancelGroup').addEventListener('click',()=>{entries.val
 document.getElementById('saveGroup').addEventListener('click',()=>{const total=Number(entries.value);for(let i=1;i<total;i++){const name=document.getElementById('guestName'+i).value.trim(),gender=document.getElementById('gender'+i).value,ig=document.getElementById('guestIg'+i).value.trim(),phone=document.getElementById('guestPhone'+i).value.trim(),email=document.getElementById('guestEmail'+i).value.trim(),other=document.getElementById('genderOther'+i).value.trim(),phoneDigits=phone.replace(/\D/g,'');if(!name||!gender||!ig||phoneDigits.length<10||phoneDigits.length>15||!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||(gender==='Other'&&!other)){document.getElementById('modalError').textContent='Please complete each attendee’s name, gender, Instagram ID, valid mobile number and email address.';return}}groupComplete=true;modal.classList.add('hidden')});
 const submissionId=(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():('bd-'+Date.now()+'-'+Math.random().toString(36).slice(2));
 function getData(){const total=Number(entries.value),guests=[];for(let i=1;i<total;i++){const gender=document.getElementById('gender'+i).value,other=document.getElementById('genderOther'+i).value.trim();guests.push({fullName:document.getElementById('guestName'+i).value.trim(),gender:gender==='Other'?'Other: '+other:gender,instagram:document.getElementById('guestIg'+i).value.trim(),email:document.getElementById('guestEmail'+i).value.trim(),phone:document.getElementById('guestPhone'+i).value.trim()})}return {fullName:document.getElementById('fullName').value.trim(),instagram:document.getElementById('instagram').value.trim(),gender:purchaserGender.value==='Other'?'Other: '+purchaserGenderOther.value.trim():purchaserGender.value,email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),entries:total,guests,submissionId,coupon:document.getElementById('coupon').value.trim(),policyAccepted:policyCheckbox.checked,policyVersion:'BD-EVENT-POLICY-2026-11-24-v1',website:document.getElementById('website').value,recaptchaToken:(typeof grecaptcha!=='undefined'?grecaptcha.getResponse():'')}}
-document.getElementById('registrationForm').addEventListener('submit',e=>{e.preventDefault();const data=getData(),error=document.getElementById('error'),btn=document.getElementById('submitBtn');error.textContent='';if(typeof grecaptcha==='undefined'){error.textContent='CAPTCHA has not loaded. Please reload this page or open it in Safari.';return;}if(!data.policyAccepted){error.textContent='Please read and accept the Event Policies before submitting.';policyCheckbox.focus();return}if(data.entries>1&&!groupComplete){openGroupPopup();return}const digits=data.phone.replace(/\D/g,'');if(digits.length<10||digits.length>15){error.textContent='Please enter a valid phone number.';return}if(!data.email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){error.textContent='Please enter a valid email address.';return}if(!data.gender||data.gender==='Other: '){error.textContent='Please select your gender and specify it if you choose Other.';return}if(data.guests.some(g=>!g.fullName||!g.gender||!g.instagram||!g.phone||g.phone.replace(/\D/g,'').length<10||g.phone.replace(/\D/g,'').length>15||!g.email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email))){error.textContent='Please complete every additional attendee’s name, gender, Instagram ID, mobile number and email address.';return}if(!data.recaptchaToken){error.textContent='Please complete the CAPTCHA verification.';return}btn.disabled=true;btn.textContent='Submitting…';bdTestApiCall('submitRegistration',[data]).then(result=>{if(!result||!result.registrationId){error.textContent='Registration could not be confirmed. Please contact the organiser before submitting again.';btn.disabled=false;btn.textContent='Submit registration';return}launchSubmitCelebration();document.getElementById('formCard').classList.add('hidden');document.getElementById('successCard').classList.remove('hidden');const p=document.querySelector('#successCard p');p.innerHTML='Your TEST registration request has been received.<br><b>TEST Registration ID: '+String(result.registrationId).replace(/[&<>"']/g,'')+'</b><br>This was saved only to the isolated TEST spreadsheet. No live payment or ticket action was triggered.';window.scrollTo({top:0,behavior:'smooth'});}).catch(err=>{error.textContent=err&&err.message?err.message:'Something went wrong. Please try again.';if(typeof grecaptcha!=='undefined')grecaptcha.reset();btn.disabled=false;btn.textContent='Submit registration';});});
+document.getElementById('registrationForm').addEventListener('submit',e=>{e.preventDefault();const data=getData(),error=document.getElementById('error'),btn=document.getElementById('submitBtn');error.textContent='';if(typeof grecaptcha==='undefined'){error.textContent='CAPTCHA has not loaded. Please reload this page or open it in Safari.';return;}if(!data.policyAccepted){error.textContent='Please read and accept the Event Policies before submitting.';policyCheckbox.focus();return}if(data.entries>1&&!groupComplete){openGroupPopup();return}const digits=data.phone.replace(/\D/g,'');if(digits.length<10||digits.length>15){error.textContent='Please enter a valid phone number.';return}if(!data.email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){error.textContent='Please enter a valid email address.';return}if(!data.gender||data.gender==='Other: '){error.textContent='Please select your gender and specify it if you choose Other.';return}if(data.guests.some(g=>!g.fullName||!g.gender||!g.instagram||!g.phone||g.phone.replace(/\D/g,'').length<10||g.phone.replace(/\D/g,'').length>15||!g.email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g.email))){error.textContent='Please complete every additional attendee’s name, gender, Instagram ID, mobile number and email address.';return}if(!data.recaptchaToken){error.textContent='Please complete the CAPTCHA verification.';return}btn.disabled=true;btn.textContent='Submitting…';bdRegistrationApiCall('submitRegistration',data).then(result=>{
+  if(!result||!result.registrationId){
+    error.textContent='Registration could not be confirmed. Please contact the organiser before submitting again.';
+    btn.disabled=false;btn.textContent='Submit registration';return;
+  }
+  launchSubmitCelebration();
+  document.getElementById('formCard').classList.add('hidden');
+  document.getElementById('successCard').classList.remove('hidden');
+  const p=document.querySelector('#successCard p');
+  p.innerHTML='Your registration request has been received.<br><b>Registration ID: '+String(result.registrationId).replace(/[&<>"']/g,'')+'</b><br>The organisers will review it. If approved, payment will be collected manually. QR tickets will be emailed after payment verification.';
+  window.scrollTo({top:0,behavior:'smooth'});
+}).catch(err=>{
+  error.textContent=err&&err.message?err.message:'Something went wrong. Please try again.';
+  if(typeof grecaptcha!=='undefined')grecaptcha.reset();
+  btn.disabled=false;btn.textContent='Submit registration';
+});});
 </script>
 <div class="admin-entry"><button id="openAdmin" type="button">ADMIN LOGIN</button></div>
 <section class="admin-wrap admin-hidden" id="adminArea">
@@ -297,21 +351,6 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{e.prev
 </section>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
-/* TEST ONLY: GitHub Pages -> isolated Apps Script TEST deployment. */
-const BD_TEST_API_URL = "https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77ni_-jiMkhiD-ENfFBCUrO3z/exec";
-async function bdTestApiCall(action, args) {
-  const response = await fetch(BD_TEST_API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify({ action: action, args: args || [] })
-  });
-  if (!response.ok) throw new Error("Test server returned HTTP " + response.status);
-  const payload = await response.json();
-  if (!payload || payload.success !== true) {
-    throw new Error(payload && payload.message ? payload.message : "The test server returned an invalid response.");
-  }
-  return payload.data;
-}
 (function(){
  const area=document.getElementById('adminArea'),loginPanel=document.getElementById('adminLoginPanel'),dash=document.getElementById('adminDashboard'),view=document.getElementById('adminView');
  let token='',currentAdmin=null,activeView='overview';
@@ -319,8 +358,19 @@ async function bdTestApiCall(action, args) {
  function safeSessionSet(k,v){try{sessionStorage.setItem(k,v);}catch(e){}}
  function safeSessionRemove(k){try{sessionStorage.removeItem(k);}catch(e){}}
  const $=id=>document.getElementById(id), esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const BD_SCANNER_URL = 'https://badtmeezdil26-coder.github.io/badtameez-dil-scanner/scanner.html'; // Hosted HTTPS scanner page.
- function call(name,...args){return new Promise((resolve,reject)=>{if(typeof google==='undefined'||!google.script||!google.script.run)return reject(new Error('Open the deployed Apps Script web app to use admin features.'));const runner=google.script.run;if(typeof runner[name]!=='function')return reject(new Error('Server function "'+name+'" is missing from this deployment. Save Code.gs and update the existing deployment to a new version.'));runner.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e&&e.message?e.message:'Request failed.')))[name](...args);});}
+ const BD_API_URL = 'https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77jiMkhiD-ENfFBCUrO3z/exec';
+ const BD_SCANNER_URL = 'https://badtmeezdil26-coder.github.io/badtameez-dil-scanner/scanner-test.html'; // Hosted HTTPS scanner page.
+ async function call(name,...args){
+  const response = await fetch(BD_API_URL,{
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({action:name,args:args})
+  });
+  let payload;
+  try{payload=await response.json();}catch(e){throw new Error('The server returned an unreadable response. Please retry.');}
+  if(!payload||payload.success!==true)throw new Error(payload&&payload.message?payload.message:'Request failed.');
+  return payload.data;
+}
  function showAdmin(){area.classList.remove('admin-hidden');$('formCard').classList.add('admin-hidden');$('successCard').classList.add('admin-hidden');window.scrollTo({top:0,behavior:'smooth'});}
  function hideAdmin(){area.classList.add('admin-hidden');$('formCard').classList.remove('admin-hidden');$('successCard').classList.remove('admin-hidden');}
  $('openAdmin').addEventListener('click',showAdmin);$('closeAdmin').addEventListener('click',hideAdmin);
