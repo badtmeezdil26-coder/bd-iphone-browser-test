@@ -62,309 +62,25 @@ main{position:relative;z-index:1;width:min(100% - 30px,690px);margin:0 auto;padd
 @media(max-width:560px){.policy-modal .policy-actions{flex-direction:column-reverse}.policy-modal .policy-actions button{width:100%}}
 
 
-
 /* Phase 2A admin portal */
-.admin-entry{
-  display:flex;
-  justify-content:center;
-  margin:18px auto 0;
-}
-.admin-entry button{
-  background:rgba(157,48,70,.35);
-  border:1px solid rgba(243,233,216,.45);
-  color:#fff5e8;
-  border-radius:30px;
-  padding:9px 18px;
-  font:600 12px 'DM Sans',sans-serif;
-  letter-spacing:.08em;
-  cursor:pointer;
-}
-.admin-wrap{
-  width:min(1120px,calc(100% - 28px));
-  margin:28px auto 60px;
-  color:var(--cream);
-}
-.admin-panel{
-  background:rgba(15,14,14,.96);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:clamp(18px,3vw,30px);
-  box-shadow:0 18px 60px #0008;
-}
+.admin-entry{display:flex;justify-content:center;margin:18px auto 0}.admin-entry button{background:transparent;border:1px solid rgba(243,233,216,.35);color:var(--cream);border-radius:30px;padding:9px 18px;font:600 12px 'DM Sans',sans-serif;letter-spacing:.08em;cursor:pointer}
+.admin-wrap{width:min(1120px,calc(100% - 28px));margin:28px auto 60px;color:var(--cream)}
+.admin-panel{background:rgba(15,14,14,.96);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 60px #0008}
+.admin-login-panel{background:linear-gradient(145deg,#fffaf1 0%,#f2e4d6 100%);border:1px solid rgba(157,48,70,.22);color:#35252a;box-shadow:0 18px 55px rgba(0,0,0,.24)}
+.admin-login-panel .admin-kicker{color:#9d3046}
+.admin-login-panel .admin-title{color:#4b202d}
+.admin-login-panel .admin-sub{color:#705d61}
+.admin-login-panel .admin-form label{color:#5d484d}
+.admin-login-panel .admin-form input,.admin-login-panel .admin-form select,.admin-login-panel .admin-search{background:#fffdf9;border:1px solid #d8c5b9;color:#34262a}
+.admin-login-panel .admin-form input::placeholder{color:#9b8987}
+.admin-login-panel .admin-btn.secondary{border:1px solid #b77a87;color:#7d263b;background:rgba(255,255,255,.55)}
+.admin-login-panel .admin-error{color:#a3233c}
+.admin-login-panel .admin-notice{background:#fff4e9;border:1px solid #e1c8bb;color:#60464b}
+.admin-entry button{border-color:rgba(243,233,216,.72);color:#fff5e8;background:rgba(157,48,70,.45)}
+.admin-entry button:hover{background:#9d3046;border-color:#d98b9b}
 
-/* Dark maroon admin login styling */
-.admin-login-panel{
-  background:linear-gradient(145deg,#321923 0%,#1e1118 100%);
-  border:1px solid rgba(217,139,155,.35);
-  color:#fff5e8;
-  box-shadow:0 12px 35px rgba(0,0,0,.35);
-}
-.admin-login-panel .admin-kicker{
-  color:#e6a0ae;
-}
-.admin-login-panel .admin-title{
-  color:#fff5e8;
-}
-.admin-login-panel .admin-sub{
-  color:#d0b9bd;
-}
-.admin-login-panel .admin-form label{
-  color:#ead5d9;
-}
-.admin-login-panel .admin-form input,
-.admin-login-panel .admin-form select,
-.admin-login-panel .admin-search{
-  background:#21151b;
-  border:1px solid #65414c;
-  color:#fff5e8;
-}
-.admin-login-panel .admin-form input::placeholder{
-  color:#b99da4;
-}
-.admin-login-panel .admin-btn.secondary{
-  border:1px solid #b77a87;
-  color:#f3dce2;
-  background:rgba(255,255,255,.06);
-}
-.admin-login-panel .admin-error{
-  color:#ff9aa9;
-}
-.admin-login-panel .admin-notice{
-  background:#281820;
-  border:1px solid #65414c;
-  color:#ead5d9;
-}
-
-.admin-entry button{
-  border-color:rgba(243,233,216,.72);
-  color:#fff5e8;
-  background:rgba(157,48,70,.45);
-}
-.admin-entry button:hover{
-  background:#9d3046;
-  border-color:#d98b9b;
-}
-
-.admin-hidden{display:none!important}
-.admin-kicker{
-  font-size:10px;
-  letter-spacing:.22em;
-  color:#d69aaa;
-  text-transform:uppercase;
-}
-.admin-title{
-  font:600 clamp(28px,4vw,42px) 'Cormorant Garamond',serif;
-  margin:7px 0 4px;
-}
-.admin-sub{
-  color:var(--muted);
-  font-size:13px;
-  margin:0 0 20px;
-}
-.admin-form{
-  display:grid;
-  gap:12px;
-  max-width:460px;
-}
-.admin-form label{
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-.admin-form input,
-.admin-form select,
-.admin-search{
-  width:100%;
-  background:#171414;
-  border:1px solid #5b4549;
-  color:var(--cream);
-  padding:12px;
-  border-radius:8px;
-  font:14px 'DM Sans',sans-serif;
-}
-.admin-actions{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-top:14px;
-}
-.admin-btn{
-  border:0;
-  border-radius:8px;
-  padding:11px 16px;
-  background:#9d3046;
-  color:white;
-  font-weight:700;
-  cursor:pointer;
-}
-.admin-btn.secondary{
-  background:transparent;
-  border:1px solid #76545b;
-  color:var(--cream);
-}
-.admin-btn.danger{
-  background:#71303a;
-}
-.admin-error{
-  color:#ff9aa9;
-  font-size:12px;
-  min-height:17px;
-}
-.admin-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-}
-.admin-nav{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin:20px 0;
-}
-.admin-nav button{
-  background:#20191a;
-  border:1px solid #49363a;
-  color:var(--cream);
-  border-radius:8px;
-  padding:9px 12px;
-  cursor:pointer;
-  font-size:12px;
-}
-.admin-nav button.active{
-  background:#8d2c40;
-  border-color:#b65b6d;
-}
-.admin-stats{
-  display:grid;
-  grid-template-columns:repeat(5,minmax(120px,1fr));
-  gap:10px;
-  margin:18px 0;
-}
-.admin-stat{
-  background:#1a1616;
-  border:1px solid var(--line);
-  padding:15px;
-  border-radius:12px;
-}
-.admin-stat strong{
-  display:block;
-  font-size:27px;
-  font-family:'Cormorant Garamond',serif;
-}
-.admin-stat span{
-  font-size:10px;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.1em;
-}
-.admin-toolbar{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  flex-wrap:wrap;
-  margin:12px 0;
-}
-.admin-toolbar .admin-search{
-  flex:1;
-  min-width:200px;
-}
-.admin-table-wrap{
-  overflow:auto;
-  border:1px solid var(--line);
-  border-radius:10px;
-}
-.admin-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:720px;
-  font-size:12px;
-}
-.admin-table th,
-.admin-table td{
-  text-align:left;
-  padding:11px 12px;
-  border-bottom:1px solid #3b3031;
-  vertical-align:top;
-}
-.admin-table th{
-  color:#d9a9b4;
-  background:#211a1b;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-.admin-table td{
-  color:#eadfd4;
-}
-.admin-pill{
-  display:inline-block;
-  padding:4px 7px;
-  border-radius:20px;
-  background:#34262a;
-  font-size:10px;
-}
-.admin-pill.pending{color:#f3cf83}
-.admin-pill.approved{color:#9fe0b1}
-.admin-pill.rejected{color:#ff9aa9}
-.admin-small{
-  font-size:11px;
-  color:var(--muted);
-}
-.admin-section{margin-top:16px}
-.admin-empty{
-  color:var(--muted);
-  padding:20px;
-  text-align:center;
-}
-.admin-inline{
-  display:flex;
-  gap:7px;
-  flex-wrap:wrap;
-}
-.admin-inline button{
-  font-size:10px;
-  padding:7px 9px;
-}
-.admin-grid-form{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  max-width:700px;
-}
-.admin-grid-form .wide{grid-column:1/-1}
-.admin-notice{
-  background:#211a1b;
-  border:1px solid #5b4549;
-  padding:12px;
-  border-radius:9px;
-  color:#e8d8d1;
-  font-size:12px;
-  line-height:1.6;
-  margin:12px 0;
-}
-.admin-detail{
-  font-size:11px;
-  color:#cbbab0;
-  line-height:1.6;
-  white-space:pre-wrap;
-  max-width:320px;
-  overflow-wrap:anywhere;
-}
-
-@media(max-width:760px){
-  .admin-stats{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-  .admin-grid-form{
-    grid-template-columns:1fr;
-  }
-  .admin-grid-form .wide{
-    grid-column:auto;
-  }
-}
+.admin-hidden{display:none!important}.admin-kicker{font-size:10px;letter-spacing:.22em;color:#d69aaa;text-transform:uppercase}.admin-title{font:600 clamp(28px,4vw,42px) 'Cormorant Garamond',serif;margin:7px 0 4px}.admin-sub{color:var(--muted);font-size:13px;margin:0 0 20px}.admin-form{display:grid;gap:12px;max-width:460px}.admin-form label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.admin-form input,.admin-form select,.admin-search{width:100%;background:#171414;border:1px solid #5b4549;color:var(--cream);padding:12px;border-radius:8px;font:14px 'DM Sans',sans-serif}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.admin-btn{border:0;border-radius:8px;padding:11px 16px;background:#9d3046;color:white;font-weight:700;cursor:pointer}.admin-btn.secondary{background:transparent;border:1px solid #76545b;color:var(--cream)}.admin-btn.danger{background:#71303a}.admin-error{color:#ff9aa9;font-size:12px;min-height:17px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.admin-nav button{background:#20191a;border:1px solid #49363a;color:var(--cream);border-radius:8px;padding:9px 12px;cursor:pointer;font-size:12px}.admin-nav button.active{background:#8d2c40;border-color:#b65b6d}.admin-stats{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:10px;margin:18px 0}.admin-stat{background:#1a1616;border:1px solid var(--line);padding:15px;border-radius:12px}.admin-stat strong{display:block;font-size:27px;font-family:'Cormorant Garamond',serif}.admin-stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.admin-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}.admin-toolbar .admin-search{flex:1;min-width:200px}.admin-table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}.admin-table{width:100%;border-collapse:collapse;min-width:720px;font-size:12px}.admin-table th,.admin-table td{text-align:left;padding:11px 12px;border-bottom:1px solid #3b3031;vertical-align:top}.admin-table th{color:#d9a9b4;background:#211a1b;font-size:10px;text-transform:uppercase;letter-spacing:.08em}.admin-table td{color:#eadfd4}.admin-pill{display:inline-block;padding:4px 7px;border-radius:20px;background:#34262a;font-size:10px}.admin-pill.pending{color:#f3cf83}.admin-pill.approved{color:#9fe0b1}.admin-pill.rejected{color:#ff9aa9}.admin-small{font-size:11px;color:var(--muted)}.admin-section{margin-top:16px}.admin-empty{color:var(--muted);padding:20px;text-align:center}.admin-inline{display:flex;gap:7px;flex-wrap:wrap}.admin-inline button{font-size:10px;padding:7px 9px}.admin-grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:700px}.admin-grid-form .wide{grid-column:1/-1}.admin-notice{background:#211a1b;border:1px solid #5b4549;padding:12px;border-radius:9px;color:#e8d8d1;font-size:12px;line-height:1.6;margin:12px 0}.admin-detail{font-size:11px;color:#cbbab0;line-height:1.6;white-space:pre-wrap;max-width:320px;overflow-wrap:anywhere}
+@media(max-width:760px){.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-grid-form{grid-template-columns:1fr}.admin-grid-form .wide{grid-column:auto}}
 
 
 /* Admin readability: use the same bright, warm surface throughout the admin area. */
@@ -413,41 +129,6 @@ main{position:relative;z-index:1;width:min(100% - 30px,690px);margin:0 auto;padd
 
 
 
-/* Admin login visibility and contrast fix */
-#adminArea, #adminLoginPanel {
-  opacity: 1 !important;
-  filter: none !important;
-  -webkit-filter: none !important;
-  visibility: visible;
-}
-#adminArea { position: relative; z-index: 20; }
-#adminLoginPanel {
-  background: #fffaf1 !important;
-  background-image: none !important;
-  color: #35252a !important;
-  border: 1px solid #e3cfc0 !important;
-  box-shadow: 0 18px 55px rgba(0,0,0,.24) !important;
-  isolation: isolate;
-}
-#adminLoginPanel::before, #adminLoginPanel::after {
-  opacity: 0 !important;
-  display: none !important;
-}
-#adminLoginPanel .admin-kicker { color: #9d3046 !important; }
-#adminLoginPanel .admin-title { color: #4b202d !important; }
-#adminLoginPanel .admin-sub,
-#adminLoginPanel .admin-form label { color: #5d484d !important; }
-#adminLoginPanel .admin-form input,
-#adminLoginPanel .admin-form select {
-  background: #fffdf9 !important;
-  color: #34262a !important;
-  border: 1px solid #d8c5b9 !important;
-  opacity: 1 !important;
-}
-#adminLoginPanel .admin-btn,
-#adminLoginPanel button { opacity: 1 !important; }
-
-
 /* Embedded iOS browser safeguards */
 html { -webkit-text-size-adjust: 100%; }
 body { background-attachment: scroll !important; }
@@ -458,7 +139,7 @@ body { background-attachment: scroll !important; }
   *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 }
 
-/* TEST FIX: keep the Admin Login entry visible above the page content. */
+/* TEST admin appearance: quiet outlined entry and dark maroon login panel */
 .admin-entry{
   display:flex!important;
   justify-content:center!important;
@@ -466,26 +147,64 @@ body { background-attachment: scroll !important; }
   visibility:visible!important;
   opacity:1!important;
   position:relative!important;
-  z-index:99999!important;
+  z-index:20!important;
   width:100%!important;
-  min-height:52px!important;
-  margin:24px auto 18px!important;
-  padding:8px 0!important;
-  background:rgba(45,18,27,.72)!important;
+  min-height:0!important;
+  margin:18px auto 0!important;
+  padding:0!important;
+  background:transparent!important;
 }
 .admin-entry button{
   display:inline-flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  position:relative!important;
-  z-index:100000!important;
-  min-height:42px!important;
-  padding:10px 24px!important;
-  color:#fff5e8!important;
-  background:#9d3046!important;
-  border:1px solid #d98b9b!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:40px!important;
+  padding:9px 18px!important;
+  color:var(--cream)!important;
+  background:transparent!important;
+  border:1px solid rgba(243,233,216,.38)!important;
   border-radius:30px!important;
+  box-shadow:none!important;
+  font:600 12px 'DM Sans',sans-serif!important;
+  letter-spacing:.08em!important;
   cursor:pointer!important;
+}
+.admin-entry button:hover{
+  color:#fff5e8!important;
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(243,233,216,.68)!important;
+}
+#adminArea{position:relative;z-index:20;opacity:1!important;visibility:visible!important;filter:none!important}
+#adminLoginPanel{
+  background:linear-gradient(145deg,#321923 0%,#1e1118 100%)!important;
+  background-image:linear-gradient(145deg,#321923 0%,#1e1118 100%)!important;
+  color:#fff5e8!important;
+  border:1px solid rgba(217,139,155,.35)!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.35)!important;
+  isolation:isolate;
+}
+#adminLoginPanel .admin-kicker{color:#e6a0ae!important}
+#adminLoginPanel .admin-title{color:#fff5e8!important}
+#adminLoginPanel .admin-sub,
+#adminLoginPanel .admin-form label{color:#d0b9bd!important}
+#adminLoginPanel .admin-form input,
+#adminLoginPanel .admin-form select,
+#adminLoginPanel .admin-search{
+  background:#21151b!important;
+  color:#fff5e8!important;
+  border:1px solid #65414c!important;
+}
+#adminLoginPanel .admin-form input::placeholder{color:#b99da4!important}
+#adminLoginPanel .admin-btn.secondary{
+  color:#f3dce2!important;
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid #805765!important;
+}
+#adminLoginPanel .admin-error{color:#ff9aa9!important}
+#adminLoginPanel .admin-notice{
+  background:#281820!important;
+  border:1px solid #65414c!important;
+  color:#ead5d9!important;
 }
 </style>
 <script async="" defer="" src="https://www.google.com/recaptcha/api.js"></script>
@@ -508,7 +227,8 @@ body { background-attachment: scroll !important; }
 <input autocomplete="off" id="website" name="website" tabindex="-1" type="text"/>
 </div>
 <div class="captcha-wrap">
-<div id="captchaFallback" role="status" aria-live="polite" style="display:none;color:#ffb9c4;text-align:center;font-size:12px;margin:8px 0">CAPTCHA is taking longer to load. If it does not appear, please reload the page or open the link in Safari.</div>\n <div class="g-recaptcha" data-sitekey="6LebTS8uAAAAANjea9w5t-h9_8SmWkJORYHJhYsp"></div>
+<div id="captchaFallback" role="status" aria-live="polite" style="display:none;color:#ffb9c4;text-align:center;font-size:12px;margin:8px 0">CAPTCHA is taking longer to load. If it does not appear, please reload the page or open the link in Safari.</div>
+ <div class="g-recaptcha" data-sitekey="6LebTS8uAAAAANjea9w5t-h9_8SmWkJORYHJhYsp"></div>
 </div>
 <div class="policy-consent">
 <input id="policyAccepted" name="policyAccepted" required="" type="checkbox"/>
@@ -545,17 +265,35 @@ body { background-attachment: scroll !important; }
 </div>
 <script>
 const BD_REGISTRATION_API_URL = 'https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77jiMkhiD-ENfFBCUrO3z/exec';
-async function bdRegistrationApiCall(name,...args){
-  const response=await fetch(BD_REGISTRATION_API_URL,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:name,args:args})
+window.bdApiRequest = window.bdApiRequest || function(apiUrl, action, args){
+  return new Promise(function(resolve,reject){
+    var requestId='bd_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    var frameName='bd_api_frame_'+requestId;
+    var frame=document.createElement('iframe');
+    frame.name=frameName; frame.title='Secure API response'; frame.style.display='none';
+    var form=document.createElement('form'); form.method='POST'; form.target=frameName;
+    form.action=apiUrl+(apiUrl.indexOf('?')>=0?'&':'?')+'transport=iframe'; form.style.display='none';
+    var input=document.createElement('input'); input.type='hidden'; input.name='payload';
+    input.value=JSON.stringify({action:action,args:args,requestId:requestId});
+    form.appendChild(input);
+    var finished=false;
+    function cleanup(){window.removeEventListener('message',onMessage);clearTimeout(timer);form.remove();frame.remove();}
+    function finish(fn,value){if(finished)return;finished=true;cleanup();fn(value);}
+    function onMessage(event){
+      if(event.source!==frame.contentWindow)return;
+      var message=event.data;
+      if(!message||message.type!=='BD_API_RESPONSE'||message.requestId!==requestId)return;
+      var payload=message.payload;
+      if(!payload||payload.success!==true){finish(reject,new Error(payload&&payload.message?payload.message:'The TEST server rejected the request.'));return;}
+      finish(resolve,payload.data);
+    }
+    window.addEventListener('message',onMessage);
+    var timer=setTimeout(function(){finish(reject,new Error('The TEST server did not respond. Check that the Apps Script TEST deployment is saved, deployed to a new version, and accessible to anyone.'));},60000);
+    document.body.appendChild(frame);document.body.appendChild(form);
+    try{form.submit();}catch(error){finish(reject,new Error('Could not contact the TEST server: '+error.message));}
   });
-  let payload;
-  try{payload=await response.json();}catch(e){throw new Error('The server returned an unreadable response. Please retry.');}
-  if(!payload||payload.success!==true)throw new Error(payload&&payload.message?payload.message:'Request failed.');
-  return payload.data;
-}
+};
+async function bdRegistrationApiCall(name,...args){return window.bdApiRequest(BD_REGISTRATION_API_URL,name,args);}
 
 const entries=document.getElementById('entries'), modal=document.getElementById('groupModal'), guestFields=document.getElementById('guestFields');let groupComplete=false;const purchaserGender=document.getElementById('purchaserGender'),purchaserGenderOther=document.getElementById('purchaserGenderOther');purchaserGender.addEventListener('change',()=>{purchaserGenderOther.classList.toggle('hidden',purchaserGender.value!=='Other');purchaserGenderOther.required=purchaserGender.value==='Other';if(!purchaserGenderOther.required)purchaserGenderOther.value='';});
 const policyModal=document.getElementById('policyModal'), policyCheckbox=document.getElementById('policyAccepted');
@@ -644,17 +382,7 @@ document.getElementById('registrationForm').addEventListener('submit',e=>{e.prev
  const $=id=>document.getElementById(id), esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const BD_API_URL = 'https://script.google.com/macros/s/AKfycbzDRGlLXNMsmEgBEefLGt9_Qz6wqUZ1FxxgH5HxsgA77jiMkhiD-ENfFBCUrO3z/exec';
  const BD_SCANNER_URL = 'https://badtmeezdil26-coder.github.io/badtameez-dil-scanner/scanner-test.html'; // Hosted HTTPS scanner page.
- async function call(name,...args){
-  const response = await fetch(BD_API_URL,{
-    method:'POST',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body:JSON.stringify({action:name,args:args})
-  });
-  let payload;
-  try{payload=await response.json();}catch(e){throw new Error('The server returned an unreadable response. Please retry.');}
-  if(!payload||payload.success!==true)throw new Error(payload&&payload.message?payload.message:'Request failed.');
-  return payload.data;
-}
+ async function call(name,...args){return window.bdApiRequest(BD_API_URL,name,args);}
  function showAdmin(){area.classList.remove('admin-hidden');$('formCard').classList.add('admin-hidden');$('successCard').classList.add('admin-hidden');window.scrollTo({top:0,behavior:'smooth'});}
  function hideAdmin(){area.classList.add('admin-hidden');$('formCard').classList.remove('admin-hidden');$('successCard').classList.remove('admin-hidden');}
  $('openAdmin').addEventListener('click',showAdmin);$('closeAdmin').addEventListener('click',hideAdmin);
